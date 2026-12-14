@@ -2,10 +2,13 @@
     name: python-manilaclient-functional
     parent: devstack-minimal
     irrelevant-files:
+      - ^\.gitignore$
+      - ^\.gitreview$
+      - ^docs/.*$
       - ^manilaclient/tests/unit/.*$
-      - ^setup.cfg$
+      - ^\.pre-commit-config\.yaml$
+      - ^releasenotes/.*$
       - ^tools/.*$
-      - ^tox.ini$
     required-projects:
       - openstack/keystone
       - openstack/manila
