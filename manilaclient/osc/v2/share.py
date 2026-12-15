@@ -12,6 +12,7 @@
 #   License for the specific language governing permissions and limitations
 #   under the License.
 
+import argparse
 import logging
 
 from openstackclient.identity import common as identity_common
@@ -895,7 +896,7 @@ class SetShare(command.Command):
             '--task-state',
             metavar="<task-state>",
             required=False,
-            default=None,
+            default=argparse.SUPPRESS,
             nargs='?',
             help=_(
                 "Indicate which task state to assign the share. Options "

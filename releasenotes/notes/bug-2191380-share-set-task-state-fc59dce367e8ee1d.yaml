@@ -1,0 +1,9 @@
+---
+fixes:
+  - |
+    The ``openstack share set`` command no longer resets the share's task
+    state unless ``--task-state`` is passed. Before this fix, non-admin users
+    got a 403 Forbidden error when they used the command to set share
+    properties. See `Launchpad bug 2191380
+    <https://bugs.launchpad.net/python-manilaclient/+bug/2191380>`_ for
+    details.

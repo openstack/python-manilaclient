@@ -1480,6 +1480,23 @@ class TestShareSet(TestShare):
         self._share.reset_task_state.assert_called_with(None)
         self.assertIsNone(result)
 
+    def test_share_set_property_does_not_reset_task_state(self):
+        arglist = [
+            '--property',
+            'Zorilla=manila',
+            self._share.id,
+        ]
+        verifylist = [
+            ('property', {'Zorilla': 'manila'}),
+            ('share', self._share.id),
+        ]
+
+        parsed_args = self.check_parser(self.cmd, arglist, verifylist)
+
+        self.cmd.take_action(parsed_args)
+        self._share.set_metadata.assert_called_with({'Zorilla': 'manila'})
+        self._share.reset_task_state.assert_not_called()
+
 
 class TestShareUnset(TestShare):
     def setUp(self):
